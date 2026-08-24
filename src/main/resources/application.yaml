@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: Formule1
+
+  datasource:
+    # Tout est surchargeable par variable d'environnement : aucun secret réel
+    # ne reste en clair dans le dépôt une fois en production.
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/formule1}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:azerty+35}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: 8081
+  error:
+    include-message: never
+    include-stacktrace: never
+
+jwt:
+  # 32 caractères minimum : HS256 refuse une clé plus courte.
+  secret: ${JWT_SECRET:cle-de-developpement-formule1-2026-a-remplacer-en-production}
+  # 8 heures
+  expiration: 28800000
+
+app:
+  cors:
+    origines: ${CORS_ORIGINES:http://localhost:5173,http://127.0.0.1:5173}
+  init:
+    mot-de-passe-admin: ${ADMIN_PASSWORD:admin123}
+    mot-de-passe-user: ${USER_PASSWORD:user123}
+
+logging:
+  level:
+    net.ent.etnc.formule1: INFO
+    org.springframework.security: INFO

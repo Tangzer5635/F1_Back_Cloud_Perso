@@ -1,0 +1,958 @@
+/* =========================================================================
+   Grille F1 2026 — feuille de styles unique.
+   Direction : les écrans de chronométrage d'un stand. Fond carbone, filets
+   fins, chiffres en chasse fixe, et le violet du « meilleur temps absolu »
+   comme unique couleur d'accent. La couleur d'écurie n'est jamais décorative :
+   elle sert toujours à identifier une équipe.
+   ========================================================================= */
+
+:root {
+    --carbone: #0a0c0f;
+    --carbone-2: #12151a;
+    --carbone-3: #191d24;
+    --filet: #262c35;
+    --filet-clair: #38414e;
+
+    --texte: #e9ecf1;
+    --texte-doux: #a8b1c0;
+    --texte-faible: #737d8c;
+
+    --violet: #b14ce8;
+    --violet-doux: rgba(177, 76, 232, 0.14);
+    --vert: #3fcf7f;
+    --jaune: #f5d547;
+    --rouge: #e8384f;
+    --rouge-doux: rgba(232, 56, 79, 0.12);
+
+    --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+    --corps: "IBM Plex Sans", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+
+    --rayon: 4px;
+    --largeur: 1180px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    background-color: var(--carbone);
+    /* Filets horizontaux très discrets : la trame d'un écran de timing. */
+    background-image: repeating-linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.014) 0 1px,
+        transparent 1px 4px
+    );
+    color: var(--texte);
+    font-family: var(--corps);
+    font-size: 15px;
+    line-height: 1.55;
+    min-height: 100vh;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--display);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.05;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+p {
+    margin: 0;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select {
+    font: inherit;
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 2px solid var(--violet);
+    outline-offset: 2px;
+}
+
+/* ---- structure ---------------------------------------------------------- */
+
+.conteneur {
+    margin: 0 auto;
+    max-width: var(--largeur);
+    padding: 0 24px;
+    width: 100%;
+}
+
+.page {
+    padding: 40px 0 88px;
+}
+
+.eyebrow {
+    color: var(--texte-faible);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.page-entete {
+    align-items: flex-end;
+    border-bottom: 1px solid var(--filet);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    padding-bottom: 18px;
+}
+
+.page-titre {
+    font-size: clamp(30px, 5vw, 44px);
+}
+
+.page-sous-titre {
+    color: var(--texte-doux);
+    font-size: 14px;
+    margin-top: 6px;
+    max-width: 62ch;
+}
+
+/* ---- barre de navigation ------------------------------------------------ */
+
+.navbar {
+    backdrop-filter: blur(10px);
+    background-color: rgba(10, 12, 15, 0.86);
+    border-bottom: 1px solid var(--filet);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+}
+
+.navbar-contenu {
+    align-items: center;
+    display: flex;
+    gap: 20px;
+    height: 60px;
+    justify-content: space-between;
+    margin: 0 auto;
+    max-width: var(--largeur);
+    padding: 0 24px;
+}
+
+.navbar-marque {
+    align-items: baseline;
+    display: flex;
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 700;
+    gap: 8px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.navbar-marque span {
+    color: var(--violet);
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+}
+
+.navbar-liens {
+    align-items: center;
+    display: flex;
+    gap: 4px;
+}
+
+.navbar-lien {
+    border-radius: var(--rayon);
+    color: var(--texte-doux);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 12px;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.navbar-lien:hover {
+    background-color: var(--carbone-3);
+    color: var(--texte);
+}
+
+.navbar-lien.actif {
+    background-color: var(--violet-doux);
+    color: var(--texte);
+}
+
+.navbar-session {
+    align-items: center;
+    border-left: 1px solid var(--filet);
+    display: flex;
+    gap: 12px;
+    margin-left: 8px;
+    padding-left: 16px;
+}
+
+.navbar-identite {
+    color: var(--texte-faible);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+}
+
+.navbar-identite strong {
+    color: var(--texte);
+    font-weight: 600;
+}
+
+/* ---- boutons ------------------------------------------------------------ */
+
+.btn {
+    align-items: center;
+    background-color: transparent;
+    border: 1px solid var(--filet-clair);
+    border-radius: var(--rayon);
+    color: var(--texte);
+    cursor: pointer;
+    display: inline-flex;
+    font-family: var(--display);
+    font-size: 15px;
+    font-weight: 600;
+    gap: 8px;
+    letter-spacing: 0.04em;
+    padding: 9px 18px;
+    text-transform: uppercase;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    white-space: nowrap;
+}
+
+.btn:hover:not(:disabled) {
+    background-color: var(--carbone-3);
+    border-color: var(--texte-faible);
+}
+
+.btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+
+.btn-principal {
+    background-color: var(--violet);
+    border-color: var(--violet);
+    color: #ffffff;
+}
+
+.btn-principal:hover:not(:disabled) {
+    background-color: #9c37d4;
+    border-color: #9c37d4;
+}
+
+.btn-danger {
+    border-color: rgba(232, 56, 79, 0.45);
+    color: var(--rouge);
+}
+
+.btn-danger:hover:not(:disabled) {
+    background-color: var(--rouge-doux);
+    border-color: var(--rouge);
+}
+
+.btn-petit {
+    font-size: 13px;
+    padding: 5px 11px;
+}
+
+/* ---- messages ----------------------------------------------------------- */
+
+.message {
+    border-left: 3px solid var(--filet-clair);
+    border-radius: 0 var(--rayon) var(--rayon) 0;
+    background-color: var(--carbone-2);
+    font-size: 14px;
+    margin-bottom: 20px;
+    padding: 12px 16px;
+}
+
+.message-erreur {
+    border-left-color: var(--rouge);
+    color: #ffc4cc;
+}
+
+.message-succes {
+    border-left-color: var(--vert);
+    color: #b8f0d2;
+}
+
+.etat-vide {
+    border: 1px dashed var(--filet);
+    border-radius: var(--rayon);
+    color: var(--texte-doux);
+    padding: 44px 24px;
+    text-align: center;
+}
+
+.etat-vide strong {
+    color: var(--texte);
+    display: block;
+    font-family: var(--display);
+    font-size: 20px;
+    letter-spacing: 0.03em;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+}
+
+.chargement {
+    color: var(--texte-faible);
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    padding: 56px 0;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+/* ---- accueil ------------------------------------------------------------ */
+
+.hero {
+    border-bottom: 1px solid var(--filet);
+    padding: 64px 0 44px;
+}
+
+.hero-titre {
+    font-size: clamp(52px, 11vw, 118px);
+    letter-spacing: -0.01em;
+    line-height: 0.88;
+}
+
+.hero-titre em {
+    color: var(--violet);
+    font-style: normal;
+}
+
+.hero-texte {
+    color: var(--texte-doux);
+    font-size: 16px;
+    margin-top: 20px;
+    max-width: 54ch;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.chiffres {
+    border-bottom: 1px solid var(--filet);
+    display: grid;
+    gap: 1px;
+    grid-template-columns: repeat(4, 1fr);
+    background-color: var(--filet);
+}
+
+.chiffre {
+    background-color: var(--carbone);
+    padding: 22px 20px;
+}
+
+.chiffre-valeur {
+    display: block;
+    font-family: var(--display);
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.chiffre-libelle {
+    color: var(--texte-faible);
+    display: block;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    margin-top: 8px;
+    text-transform: uppercase;
+}
+
+.section {
+    padding: 44px 0 0;
+}
+
+.section-titre {
+    border-bottom: 1px solid var(--filet);
+    font-size: 22px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+}
+
+.duo {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.fiche {
+    background-color: var(--carbone-2);
+    border: 1px solid var(--filet);
+    border-radius: var(--rayon);
+    padding: 20px;
+}
+
+.fiche-role {
+    color: var(--texte-faible);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.fiche-nom {
+    font-family: var(--display);
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    margin-top: 8px;
+    text-transform: uppercase;
+}
+
+.fiche-detail {
+    color: var(--texte-doux);
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+/* ---- barre de répartition ---------------------------------------------- */
+
+.repartition {
+    display: flex;
+    gap: 2px;
+    margin-top: 8px;
+}
+
+.repartition-part {
+    border-radius: 1px;
+    height: 8px;
+}
+
+.repartition-legende {
+    color: var(--texte-faible);
+    display: flex;
+    flex-wrap: wrap;
+    font-family: var(--mono);
+    font-size: 11px;
+    gap: 6px 16px;
+    margin-top: 14px;
+}
+
+.repartition-legende span {
+    align-items: center;
+    display: inline-flex;
+    gap: 6px;
+}
+
+.pastille {
+    border-radius: 2px;
+    display: inline-block;
+    height: 9px;
+    width: 9px;
+}
+
+/* ---- tour de chronométrage (signature) ---------------------------------- */
+
+.tour {
+    border: 1px solid var(--filet);
+    border-radius: var(--rayon);
+    overflow: hidden;
+}
+
+.tour-entete,
+.tour-ligne {
+    align-items: center;
+    display: grid;
+    gap: 16px;
+    grid-template-columns: 62px minmax(0, 2.1fr) minmax(0, 1.2fr) 96px 74px auto;
+    padding: 0 16px;
+}
+
+.tour-entete {
+    background-color: var(--carbone-3);
+    border-bottom: 1px solid var(--filet);
+    color: var(--texte-faible);
+    font-family: var(--mono);
+    font-size: 10px;
+    height: 34px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.tour-ligne {
+    background-color: var(--carbone-2);
+    border-bottom: 1px solid var(--filet);
+    min-height: 62px;
+    position: relative;
+    transition: background-color 0.15s ease;
+}
+
+.tour-ligne:last-child {
+    border-bottom: none;
+}
+
+.tour-ligne:hover {
+    background-color: var(--carbone-3);
+}
+
+/* Le liseré porte la couleur de l'écurie : c'est l'indice d'appartenance. */
+.tour-ligne::before {
+    background-color: var(--couleur-ecurie, var(--filet-clair));
+    bottom: 0;
+    content: "";
+    left: 0;
+    position: absolute;
+    top: 0;
+    transition: width 0.15s ease;
+    width: 3px;
+}
+
+.tour-ligne:hover::before {
+    width: 6px;
+}
+
+.numero {
+    font-family: var(--display);
+    font-size: 30px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    text-align: right;
+}
+
+.pilote-identite {
+    min-width: 0;
+}
+
+.pilote-nom {
+    font-family: var(--display);
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    line-height: 1.15;
+    text-transform: uppercase;
+}
+
+.pilote-nom b {
+    font-weight: 700;
+}
+
+.pilote-meta {
+    color: var(--texte-faible);
+    font-family: var(--mono);
+    font-size: 11px;
+    margin-top: 2px;
+}
+
+.ecurie-etiquette {
+    align-items: center;
+    color: var(--texte-doux);
+    display: flex;
+    font-size: 13px;
+    gap: 8px;
+    min-width: 0;
+}
+
+.ecurie-etiquette span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.palmares {
+    font-family: var(--mono);
+    font-size: 12px;
+}
+
+.palmares b {
+    color: var(--texte);
+    font-weight: 600;
+}
+
+.palmares em {
+    color: var(--jaune);
+    font-style: normal;
+}
+
+.donnee {
+    color: var(--texte-doux);
+    font-family: var(--mono);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+.actions {
+    display: flex;
+    gap: 6px;
+    justify-content: flex-end;
+}
+
+/* ---- filtres ------------------------------------------------------------ */
+
+.filtres {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: minmax(220px, 1.6fr) repeat(2, minmax(150px, 1fr)) auto;
+    margin-bottom: 18px;
+}
+
+.champ-label {
+    color: var(--texte-faible);
+    display: block;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+}
+
+.champ {
+    background-color: var(--carbone-2);
+    border: 1px solid var(--filet);
+    border-radius: var(--rayon);
+    color: var(--texte);
+    padding: 9px 12px;
+    transition: border-color 0.15s ease;
+    width: 100%;
+}
+
+.champ::placeholder {
+    color: var(--texte-faible);
+}
+
+.champ:hover {
+    border-color: var(--filet-clair);
+}
+
+.champ:focus {
+    border-color: var(--violet);
+    outline: none;
+}
+
+.champ-invalide {
+    border-color: var(--rouge);
+}
+
+.champ-erreur {
+    color: #ffa9b4;
+    display: block;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.filtres-fin {
+    align-items: flex-end;
+    display: flex;
+}
+
+/* ---- écuries ------------------------------------------------------------ */
+
+.grille-ecuries {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(auto-fill, minmax(288px, 1fr));
+}
+
+.carte-ecurie {
+    background-color: var(--carbone-2);
+    border: 1px solid var(--filet);
+    border-radius: var(--rayon);
+    border-top: 3px solid var(--couleur-ecurie, var(--filet-clair));
+    display: flex;
+    flex-direction: column;
+    padding: 18px;
+}
+
+.carte-ecurie-nom {
+    font-size: 24px;
+}
+
+.carte-ecurie-complet {
+    color: var(--texte-faible);
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.carte-ecurie-lignes {
+    border-top: 1px solid var(--filet);
+    margin: 16px 0 0;
+    padding-top: 12px;
+}
+
+.ligne-donnee {
+    display: flex;
+    font-size: 13px;
+    justify-content: space-between;
+    padding: 4px 0;
+}
+
+.ligne-donnee dt {
+    color: var(--texte-faible);
+}
+
+.ligne-donnee dd {
+    font-family: var(--mono);
+    font-size: 12px;
+    margin: 0;
+}
+
+.carte-ecurie-pilotes {
+    border-top: 1px solid var(--filet);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+    padding-top: 12px;
+}
+
+.jeton-pilote {
+    align-items: baseline;
+    background-color: var(--carbone-3);
+    border-radius: var(--rayon);
+    display: inline-flex;
+    font-size: 13px;
+    gap: 6px;
+    padding: 4px 9px;
+}
+
+.jeton-pilote b {
+    color: var(--texte-faible);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* ---- connexion ---------------------------------------------------------- */
+
+.connexion {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    min-height: calc(100vh - 60px);
+    padding: 40px 24px;
+}
+
+.connexion-carte {
+    background-color: var(--carbone-2);
+    border: 1px solid var(--filet);
+    border-radius: var(--rayon);
+    max-width: 400px;
+    padding: 34px;
+    width: 100%;
+}
+
+.connexion-titre {
+    font-size: 30px;
+}
+
+.connexion-texte {
+    color: var(--texte-doux);
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+.connexion-champs {
+    display: grid;
+    gap: 16px;
+    margin-top: 26px;
+}
+
+.connexion-aide {
+    border-top: 1px solid var(--filet);
+    color: var(--texte-faible);
+    font-family: var(--mono);
+    font-size: 11px;
+    line-height: 1.7;
+    margin-top: 24px;
+    padding-top: 16px;
+}
+
+.connexion-aide b {
+    color: var(--texte-doux);
+    font-weight: 600;
+}
+
+/* ---- fenêtre modale ----------------------------------------------------- */
+
+.voile {
+    align-items: center;
+    background-color: rgba(5, 6, 8, 0.78);
+    display: flex;
+    inset: 0;
+    justify-content: center;
+    padding: 24px;
+    position: fixed;
+    z-index: 40;
+}
+
+.modale {
+    background-color: var(--carbone-2);
+    border: 1px solid var(--filet);
+    border-radius: var(--rayon);
+    max-height: 90vh;
+    max-width: 620px;
+    overflow-y: auto;
+    width: 100%;
+}
+
+.modale-entete {
+    align-items: center;
+    background-color: var(--carbone-2);
+    border-bottom: 1px solid var(--filet);
+    display: flex;
+    justify-content: space-between;
+    padding: 18px 22px;
+    position: sticky;
+    top: 0;
+}
+
+.modale-titre {
+    font-size: 22px;
+}
+
+.modale-fermer {
+    background: none;
+    border: none;
+    color: var(--texte-faible);
+    cursor: pointer;
+    font-size: 22px;
+    line-height: 1;
+    padding: 4px 8px;
+}
+
+.modale-fermer:hover {
+    color: var(--texte);
+}
+
+.modale-corps {
+    padding: 22px;
+}
+
+.formulaire-grille {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.pleine-largeur {
+    grid-column: 1 / -1;
+}
+
+.formulaire-actions {
+    border-top: 1px solid var(--filet);
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 22px;
+    padding-top: 18px;
+}
+
+/* ---- 404 ---------------------------------------------------------------- */
+
+.introuvable {
+    padding: 100px 0;
+    text-align: center;
+}
+
+.introuvable-code {
+    color: var(--violet);
+    font-family: var(--display);
+    font-size: 110px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* ---- adaptatif ---------------------------------------------------------- */
+
+@media (max-width: 900px) {
+    .chiffres {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .duo,
+    .filtres,
+    .formulaire-grille {
+        grid-template-columns: 1fr;
+    }
+
+    .tour-entete {
+        display: none;
+    }
+
+    .tour-ligne {
+        gap: 4px 14px;
+        grid-template-areas:
+            "numero identite"
+            "numero ecurie"
+            "donnees donnees"
+            "actions actions";
+        grid-template-columns: 54px minmax(0, 1fr);
+        padding: 14px 16px;
+        row-gap: 6px;
+    }
+
+    .tour-ligne .numero {
+        grid-area: numero;
+    }
+
+    .tour-ligne .pilote-identite {
+        grid-area: identite;
+    }
+
+    .tour-ligne .ecurie-etiquette {
+        grid-area: ecurie;
+    }
+
+    .tour-ligne .palmares {
+        grid-area: donnees;
+    }
+
+    .tour-ligne .donnee {
+        display: none;
+    }
+
+    .tour-ligne .actions {
+        grid-area: actions;
+        justify-content: flex-start;
+        margin-top: 6px;
+    }
+
+    .navbar-liens {
+        gap: 0;
+    }
+
+    .navbar-identite {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
